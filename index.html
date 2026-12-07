@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Journal SEP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e7c86"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#eef4f5;--cd:#fff;--tx:#17262b;--mu:#58707a;--ac:#0e7c86;--bd:#d3e0e3;--wr:#b4540a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1d;--cd:#172529;--tx:#e6f0f2;--mu:#93aab2;--ac:#4cc3cd;--bd:#27393e;--wr:#f0a56a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1d;--cd:#172529;--tx:#e6f0f2;--mu:#93aab2;--ac:#4cc3cd;--bd:#27393e;--wr:#f0a56a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;margin:0 0 .6em}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+.mu{color:var(--mu);font-size:.9rem}.wr{color:var(--wr);font-size:.9rem}
+.bar2{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.on,button.pr{background:var(--ac);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input[type=range]{width:100%}input[type=number],input[type=date],select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.ck{display:flex;align-items:center;gap:8px;font-weight:400;margin:6px 0}
+.row{display:grid;grid-template-columns:9em 1fr 3em;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+.bar{background:var(--bd);height:10px;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.kp div{border:1px solid var(--bd);border-radius:8px;padding:8px}.kp b{font-size:1.3rem;display:block}
+svg{width:100%;height:auto;display:block}
+@media print{.nopr{display:none}body{background:#fff;color:#000}.card{border:1px solid #888}}
+</style></head><body><main id="app"></main>
+<script>
+const S=['vi','ba','nu','we','sp','bl','pa','co'];
+const T={
+fr:{ti:"Journal SEP",su:"Notez votre journée en 30 secondes. Générez un rapport pour votre neurologue.",e:"Aujourd’hui",r:"Rapport",d:"Date",f:"Fatigue (0 à 10)",sl:"Sommeil (heures)",sy:"Symptômes du jour",h:"J’ai été exposé(e) à la chaleur",m:"Traitement pris aujourd’hui",y:"Oui",n:"Non",na:"Pas concerné",nt:"Notes",sv:"Enregistrer",ok:"Enregistré",demo:"Charger des données d’exemple",clr:"Tout effacer",cf:"Confirmer l’effacement",rp:"Rapport pour le neurologue",dy:"jours",sh:"Envoyer par WhatsApp",pt:"Imprimer ou enregistrer en PDF",ne:"Jours renseignés",af:"Fatigue moyenne",as:"Sommeil moyen (h)",ad:"Prise du traitement",hd:"Jours de chaleur",sf:"Fréquence des symptômes",ch:"Courbe de la fatigue (0 à 10)",nts:"Dernières notes",em:"Aucune donnée. Enregistrez une journée ou chargez l’exemple.",pdf:"Pour garder le rapport : menu Export, puis PDF.",w:"Outil de suivi, pas un diagnostic. Symptôme nouveau et fort depuis plus de 24 h : contactez votre médecin.",s:{vi:"Vision floue",ba:"Équilibre",nu:"Engourdissement",we:"Faiblesse",sp:"Raideur, spasmes",bl:"Vessie",pa:"Douleur",co:"Mémoire, concentration"}},
+ar:{ti:"يوميات التصلب اللويحي",su:"سجّل يومك في 30 ثانية، ثم أنشئ تقريراً لطبيبك المختص.",e:"اليوم",r:"التقرير",d:"التاريخ",f:"التعب (من 0 إلى 10)",sl:"النوم (ساعات)",sy:"أعراض اليوم",h:"تعرّضت للحرارة",m:"تناولت العلاج اليوم",y:"نعم",n:"لا",na:"غير معني",nt:"ملاحظات",sv:"حفظ",ok:"تم الحفظ",demo:"تحميل بيانات تجريبية",clr:"مسح كل شيء",cf:"تأكيد المسح",rp:"تقرير للطبيب",dy:"يوم",sh:"إرسال عبر واتساب",pt:"طباعة أو حفظ PDF",ne:"أيام مسجّلة",af:"متوسط التعب",as:"متوسط النوم (س)",ad:"الالتزام بالعلاج",hd:"أيام الحرارة",sf:"تكرار الأعراض",ch:"منحنى التعب (0 إلى 10)",nts:"آخر الملاحظات",em:"لا توجد بيانات. سجّل يوماً أو حمّل المثال.",pdf:"لحفظ التقرير: قائمة التصدير ثم PDF.",w:"أداة متابعة وليست تشخيصاً. عرض جديد وقوي لأكثر من 24 ساعة: اتصل بطبيبك.",s:{vi:"تشوش الرؤية",ba:"اضطراب التوازن",nu:"خدر وتنميل",we:"ضعف العضلات",sp:"تصلب وتشنج",bl:"اضطراب المثانة",pa:"ألم",co:"الذاكرة والتركيز"}},
+dz:{ti:"كراس السيب تاعي",su:"سجّل نهارك في 30 ثانية، وطلّع تقرير للطبيب.",e:"اليوم",r:"التقرير",d:"التاريخ",f:"قدّاش راني تعبان (من 0 لـ 10)",sl:"قدّاش نعست (ساعات)",sy:"واش حسيت اليوم",h:"كنت في السخانة",m:"خديت الدواء اليوم",y:"إيه",n:"لا",na:"ماشي لازم",nt:"ملاحظات",sv:"سجّل",ok:"تسجّل",demo:"حمّل أمثلة للتجربة",clr:"امسح الكل",cf:"أكّد المسح",rp:"تقرير للطبيب",dy:"يوم",sh:"ابعت بالواتساب",pt:"طبع ولا احفظ PDF",ne:"نهارات مسجّلة",af:"متوسط التعب",as:"متوسط النوم (س)",ad:"أخذ الدواء",hd:"نهارات السخانة",sf:"قدّاش من مرة جاو الأعراض",ch:"منحنى التعب (0 لـ 10)",nts:"آخر الملاحظات",em:"ما كاين حتى بيانات. سجّل نهار ولا حمّل الأمثلة.",pdf:"باش تحفظ التقرير: قائمة Export وبعد PDF.",w:"أداة متابعة ماشي تشخيص. إذا جا عرض جديد وقوي أكثر من 24 ساعة: كلّم الطبيب.",s:{vi:"نظري ضبابي",ba:"ما نقدرش نوازن",nu:"تنميل",we:"ضعف في رجليا ولا يديا",sp:"تشنج وتصلب",bl:"مشكل في البول",pa:"وجع",co:"النسيان وصعوبة التركيز"}}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lang='fr',tab='e',cf=false,msg='',per=30,E=[];
+const iso=o=>{const d=new Date();d.setDate(d.getDate()-o);return d.toISOString().slice(0,10)};
+try{E=JSON.parse(localStorage.getItem('sepj')||'[]')}catch(e){E=[]}
+const sv=()=>{try{localStorage.setItem('sepj',JSON.stringify(E))}catch(e){}};
+function nav(t){return `<h1>${t.ti}</h1><p class="mu">${t.su}</p><div class="bar2 nopr">`+
+['fr','ar','dz'].map(l=>`<button class="${lang==l?'on':''}" onclick="lang='${l}';R()">${{fr:'Français',ar:'العربية',dz:'الدارجة'}[l]}</button>`).join('')+
+`</div><div class="bar2 nopr"><button class="${tab=='e'?'pr':''}" onclick="tab='e';R()">${t.e}</button><button class="${tab=='r'?'pr':''}" onclick="tab='r';R()">${t.r}</button></div>`}
+function form(t){return `<div class="card"><label>${t.d}</label><input type="date" id="d" value="${iso(0)}">
+<label>${t.f}: <span id="fv">5</span></label><input type="range" id="f" min="0" max="10" value="5" oninput="fv.textContent=this.value">
+<label>${t.sl}</label><input type="number" id="s" min="0" max="16" step="0.5" value="7">
+<label>${t.sy}</label>`+S.map(k=>`<label class="ck"><input type="checkbox" value="${k}" class="sy"> ${t.s[k]}</label>`).join('')+
+`<label class="ck"><input type="checkbox" id="h"> ${t.h}</label><label>${t.m}</label><select id="m"><option value="y">${t.y}</option><option value="n">${t.n}</option><option value="na">${t.na}</option></select>
+<label>${t.nt}</label><textarea id="n" rows="3"></textarea><div class="bar2"><button class="pr" onclick="add()">${t.sv}</button><button onclick="demo()">${t.demo}</button></div><p class="mu" id="ms">${msg}</p></div>`}
+function add(){const t=T[lang],d=$('#d').value||iso(0);E=E.filter(e=>e.d!=d);
+E.push({d,f:+$('#f').value,s:+$('#s').value,y:[...document.querySelectorAll('.sy:checked')].map(x=>x.value),h:$('#h').checked,m:$('#m').value,n:$('#n').value.trim()});sv();msg=t.ok+' ✓';R()}
+function demo(){E=[];for(let i=0;i<24;i++){const h=i%5==1||i%7==3;E.push({d:iso(i),f:Math.min(10,3+(i*7)%4+(h?2:0)),s:5+(i*3)%4,y:S.filter((k,j)=>(i+j*3)%5==0),h,m:i%9==4?'n':'y',n:i==2?"Jambes lourdes après la marche":i==9?"Journée très chaude, très fatigué":""})}sv();R()}
+function report(t){const L=E.filter(e=>e.d>=iso(per)).sort((a,b)=>a.d<b.d?-1:1);
+if(!L.length)return `<div class="card">${t.em}</div>`;
+const av=k=>(L.reduce((s,e)=>s+e[k],0)/L.length).toFixed(1),md=L.filter(e=>e.m!='na'),ad=md.length?Math.round(100*md.filter(e=>e.m=='y').length/md.length)+'%':'–';
+const W=320,H=110,p=L.map((e,i)=>[L.length>1?10+i*(W-20)/(L.length-1):W/2,H-10-e.f/10*(H-20)]);
+const sy=S.map(k=>[k,Math.round(100*L.filter(e=>e.y.includes(k)).length/L.length)]).sort((a,b)=>b[1]-a[1]);
+const ns=L.filter(e=>e.n).slice(-5).reverse();
+return `<div class="bar2 nopr">${[30,90,120].map(n=>`<button class="${per==n?'on':''}" onclick="per=${n};R()">${n} ${t.dy}</button>`).join('')}</div><div class="card"><h2>${t.rp} (${per} ${t.dy})</h2><div class="kp" dir="ltr"><div><b>${L.length}</b>${t.ne}</div><div><b>${av('f')}</b>${t.af}</div><div><b>${av('s')}</b>${t.as}</div><div><b>${ad}</b>${t.ad}</div><div><b>${L.filter(e=>e.h).length}</b>${t.hd}</div></div></div>
+<div class="card"><h2>${t.ch}</h2><svg viewBox="0 0 ${W} ${H}" dir="ltr" role="img" aria-label="${t.ch}"><line x1="10" y1="${H-10}" x2="${W-10}" y2="${H-10}" stroke="var(--bd)"/><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="${p.map(q=>q.join(',')).join(' ')}"/>${p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.5" fill="var(--ac)"/>`).join('')}</svg><p class="mu" dir="ltr">${L[0].d} → ${L[L.length-1].d}</p></div>
+<div class="card"><h2>${t.sf}</h2>`+sy.map(([k,v])=>`<div class="row"><span>${t.s[k]}</span><div class="bar"><i style="width:${v}%"></i></div><b dir="ltr">${v}%</b></div>`).join('')+`</div>`+
+(ns.length?`<div class="card"><h2>${t.nts}</h2>`+ns.map(e=>`<p><b dir="ltr">${e.d}</b> ${esc(e.n)}</p>`).join('')+`</div>`:'')+
+`<div class="bar2 nopr"><a href="${wa(L,t)}" target="_blank" rel="noopener"><button class="pr">${t.sh}</button></a><button onclick="window.print()">${t.pt}</button></div><div class="nopr"><button onclick="if(cf){E=[];sv();cf=false;R()}else{cf=true;R()}">${cf?t.cf:t.clr}</button></div>`}
+function wa(L,t){const av=k=>(L.reduce((s,e)=>s+e[k],0)/L.length).toFixed(1);
+const x=`${t.rp} (${per} ${t.dy})\n${t.ne}: ${L.length}\n${t.af}: ${av('f')}/10\n${t.as}: ${av('s')}\n`+S.map(k=>[k,Math.round(100*L.filter(e=>e.y.includes(k)).length/L.length)]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).map(a=>`${t.s[a[0]]}: ${a[1]}%`).join('\n');
+return 'https://wa.me/?text='+encodeURIComponent(x)}
+function R(){const t=T[lang];document.documentElement.lang=lang=='fr'?'fr':'ar';document.documentElement.dir=lang=='fr'?'ltr':'rtl';
+$('#app').innerHTML=nav(t)+(tab=='e'?form(t):report(t))+`<p class="wr">${t.w}</p>`;msg=''}
+R();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
